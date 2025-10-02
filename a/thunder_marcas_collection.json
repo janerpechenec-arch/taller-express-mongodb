@@ -1,0 +1,138 @@
+{
+  "info": {
+    "_postman_id": "d3a6f4a0-0000-4000-8000-000000000001",
+    "name": "Marcas API (autos)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar endpoints /api/marcas (DB: autos, colección: marcas)"
+  },
+  "item": [
+    {
+      "name": "GET - Todas las marcas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/marcas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "marcas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET - Marca por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/marcas/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "marcas",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear marca",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Ford\",\n  \"modelo\": \"Focus\",\n  \"año\": 2016,\n  \"color\": \"Azul\",\n  \"precio\": 9500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/marcas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "marcas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar marca por id",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"color\": \"Rojo\",\n  \"precio\": 10000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/marcas/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "marcas",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar marca por id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/marcas/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "marcas",
+            "{{id}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

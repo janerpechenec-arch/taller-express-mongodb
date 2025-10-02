@@ -1,0 +1,14 @@
+[
+  { "marca": "Toyota", "modelo": "Corolla", "año": 2018, "color": "Blanco", "precio": 15000 },
+  { "marca": "Honda", "modelo": "Civic", "año": 2020, "color": "Gris", "precio": 18000 },
+  { "marca": "Ford", "modelo": "Focus", "año": 2016, "color": "Azul", "precio": 9500 },
+  { "marca": "Chevrolet", "modelo": "Cruze", "año": 2017, "color": "Negro", "precio": 11000 },
+  { "marca": "BMW", "modelo": "320i", "año": 2019, "color": "Blanco", "precio": 27000 },
+  { "marca": "Mercedes", "modelo": "C200", "año": 2018, "color": "Negro", "precio": 30000 },
+  { "marca": "Audi", "modelo": "A4", "año": 2021, "color": "Rojo", "precio": 35000 },
+  { "marca": "Nissan", "modelo": "Sentra", "año": 2015, "color": "Gris", "precio": 8000 },
+  { "marca": "Renault", "modelo": "Megane", "año": 2014, "color": "Azul", "precio": 7000 },
+  { "marca": "Tesla", "modelo": "Model 3", "año": 2022, "color": "Blanco", "precio": 42000 },
+  { "marca": "Kia", "modelo": "Rio", "año": 2019, "color": "Verde", "precio": 12000 },
+  { "marca": "Hyundai", "modelo": "Elantra", "año": 2020, "color": "Plata", "precio": 16000 }
+]

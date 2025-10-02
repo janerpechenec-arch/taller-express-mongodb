@@ -1,0 +1,154 @@
+API - Documentación para la colección `marcas` (DB: `autos`)
+
+Resumen rápido
+API - Documentación (estilo `peliculas`) para la colección `marcas` (DB: `autos`)
+
+Base URL (desarrollo): http://localhost:3000
+Ruta principal: /api/marcas
+
+Endpoints disponibles (solo GET/POST/PUT/DELETE para pruebas)
+
+1) GET /api/marcas
+Ejemplo:
+GET http://localhost:3000/api/marcas
+
+Respuesta 200:
+[
+	{
+		"_id": "651234abcd1234abcd123456",
+		"marca": "Toyota",
+		"modelo": "Corolla",
+		"año": 2018,
+		"color": "Blanco",
+		"precio": 15000,
+		"__v": 0,
+		"createdAt": "2025-10-02T14:43:19.975Z",
+		"updatedAt": "2025-10-02T14:43:19.975Z"
+	},
+	{
+		"_id": "651234abcd1234abcd123457",
+		"marca": "Honda",
+		"modelo": "Civic",
+		"año": 2020,
+		"color": "Gris",
+		"precio": 18000
+	}
+]
+
+2) GET /api/marcas/:id
+Ejemplo:
+GET http://localhost:3000/api/marcas/651234abcd1234abcd123456
+
+Respuesta 200:
+{
+	"_id": "651234abcd1234abcd123456",
+	"marca": "Toyota",
+	"modelo": "Corolla",
+	"año": 2018,
+	"color": "Blanco",
+	"precio": 15000,
+	"__v": 0,
+	"createdAt": "2025-10-02T14:43:19.975Z",
+	"updatedAt": "2025-10-02T14:43:19.975Z"
+}
+
+3) POST /api/marcas
+URL: http://localhost:3000/api/marcas
+Headers: Content-Type: application/json
+Body JSON (ejemplo):
+{
+	"marca": "Ford",
+	"modelo": "Focus",
+	"año": 2016,
+	"color": "Azul",
+	"precio": 9500
+}
+
+Respuesta 201 (ejemplo):
+{
+	"marca": "Ford",
+	"modelo": "Focus",
+	"año": 2016,
+	"color": "Azul",
+	"precio": 9500,
+	"_id": "651234abcd1234abcd123458",
+	"createdAt": "2025-10-02T15:10:00.000Z",
+	"updatedAt": "2025-10-02T15:10:00.000Z",
+	"__v": 0
+}
+
+4) PUT /api/marcas/:id
+URL ejemplo:
+PUT http://localhost:3000/api/marcas/651234abcd1234abcd123458
+Headers: Content-Type: application/json
+Body JSON (campos a actualizar):
+{
+	"color": "Rojo",
+	"precio": 10000
+}
+
+Respuesta 200 (ejemplo):
+{
+	"_id": "651234abcd1234abcd123458",
+	"marca": "Ford",
+	"modelo": "Focus",
+	"año": 2016,
+	"color": "Rojo",
+	"precio": 10000,
+	"__v": 0,
+	"createdAt": "2025-10-02T15:10:00.000Z",
+	"updatedAt": "2025-10-02T15:12:00.000Z"
+}
+
+5) DELETE /api/marcas/:id
+Ejemplo:
+DELETE http://localhost:3000/api/marcas/651234abcd1234abcd123458
+
+Respuesta 200:
+{
+	"mensaje": "Auto eliminado"
+}
+
+Ejemplos de comandos para probar
+
+curl (POST):
+curl -X POST http://localhost:3000/api/marcas -H "Content-Type: application/json" -d '{"marca":"Kia","modelo":"Rio","año":2019,"color":"Verde","precio":12000}'
+
+PowerShell (POST):
+$body = @{ marca = 'Kia'; modelo = 'Rio'; año = 2019; color = 'Verde'; precio = 12000 } | ConvertTo-Json
+Invoke-RestMethod -Uri 'http://localhost:3000/api/marcas' -Method Post -Body $body -ContentType 'application/json'
+
+Notas para Thunder Client
+- Crea una colección con base URL: http://localhost:3000
+- Añade las requests: GET /api/marcas, GET /api/marcas/:id, POST /api/marcas, PUT /api/marcas/:id, DELETE /api/marcas/:id
+- Flujo recomendado: POST -> copiar _id -> GET/PUT/DELETE con ese _id
+
+Montar/ejecutar el servidor
+1) Instalar dependencias (si no están):
+
+```powershell
+npm init -y
+npm install express mongoose
+```
+
+2) Ejecutar servidor (asegúrate de que MongoDB esté corriendo):
+
+```powershell
+node .\app.js
+```
+
+Seed / poblar datos (opciones)
+- Opción rápida: crea `marcas.json` con un array de documentos y usa:
+
+```powershell
+mongoimport --db autos --collection marcas --file .\marcas.json --jsonArray
+```
+
+- Opción con Node: crea `seed.js` que use `models/auto.js` y ejecuta `node .\seed.js`.
+
+Consideraciones
+- El esquema actual usa el campo `año` (con ñ). Si prefieres mayor compatibilidad usa `anio` (y actualiza el esquema y clientes).
+- Las rutas del proyecto actual montan el router en `/marcas` desde `app.js`; en esta doc las exponemos como `/api/marcas` para seguir el estilo REST con prefijo `api`. Si quieres usar `/marcas` en lugar de `/api/marcas`, actualiza `app.js` o indícamelo y lo cambio en la doc.
+
+¿Quieres que genere una colección exportable para Thunder Client con estas 5 requests? Si sí, la creo y la dejo en el proyecto.
+
